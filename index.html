@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的作品集 | Art & Tech Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.8;
+            color: #704739;
+            background: url('background.jpg') repeat;
+            background-size: auto;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(112, 71, 57, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(112, 71, 57, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fde6b0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'ZCOOL KuaiLe', cursive;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fde6b0;
+            font-weight: normal;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-family: 'ZCOOL KuaiLe', cursive;
+        }
+
+        .nav-links a:hover {
+            color: #fde6b0;
+            background: rgba(253, 230, 176, 0.2);
+        }
+
+        section {
+            padding: 100px 20px 60px;
+            min-height: 100vh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        section.active {
+            display: flex;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #704739;
+            text-shadow: 2px 2px 4px rgba(112, 71, 57, 0.1);
+            position: relative;
+            padding-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        #home {
+            text-align: center;
+            color: #704739;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 3rem;
+            border-radius: 10px;
+            border: 8px solid #704739;
+            box-shadow: 
+                0 0 0 4px #8B6F5E,
+                0 0 0 12px #704739,
+                0 15px 40px rgba(112, 71, 57, 0.3),
+                inset 0 0 20px rgba(112, 71, 57, 0.1);
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* 窗户十字交叉线 */
+        .hero-content::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(112, 71, 57, 0.2);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .hero-content::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: rgba(112, 71, 57, 0.2);
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #704739;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-family: 'ZCOOL KuaiLe', cursive;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #704739;
+            opacity: 0.85;
+            font-family: 'ZCOOL KuaiLe', cursive;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #704739;
+            color: #fde6b0;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(112, 71, 57, 0.3);
+            border: 2px solid transparent;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(112, 71, 57, 0.4);
+            background: #fde6b0;
+            color: #704739;
+            border-color: #704739;
+        }
+
+        #portfolio {
+            background: transparent;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(112, 71, 57, 0.1);
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(112, 71, 57, 0.2);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #d6c5db 0%, #fde6b0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #704739;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .portfolio-image::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.3), transparent);
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info h3 {
+            color: #704739;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        #skills {
+            background: transparent;
+        }
+
+        .skills-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            border: none;
+            box-shadow: 0 10px 30px rgba(112, 71, 57, 0.1);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #fde6b0 0%, #d6c5db 100%);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(112, 71, 57, 0.15);
+            border-color: #704739;
+            background: white;
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        #contact {
+            background: transparent;
+        }
+
+        .contact-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            border: none;
+            box-shadow: 0 10px 30px rgba(112, 71, 57, 0.1);
+        }
+
+        .contact-info {
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #704739;
+            color: #fde6b0;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+
+        .social-link:hover {
+            background: #fde6b0;
+            color: #704739;
+            border-color: #704739;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(112, 71, 57, 0.3);
+        }
+
+        footer {
+            background: #704739;
+            color: #fde6b0;
+            text-align: center;
+            padding: 2rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(112, 71, 57, 0.9);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            max-width: 1200px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 30px;
+            top: 30px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #704739;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(253, 230, 176, 0.3);
+        }
+
+        .close:hover {
+            background: #fde6b0;
+            color: #704739;
+            transform: rotate(90deg);
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .photo-item {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(112, 71, 57, 0.2);
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(112, 71, 57, 0.3);
+        }
+
+        /* 单张照片模态框样式 */
+        .single-photo-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .single-photo {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            animation: photoFadeIn 0.3s ease;
+        }
+
+        @keyframes photoFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Touch Designer 模态框样式 */
+        .add-folder-btn, .add-video-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 2rem auto 1rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #fde6b0, #d6c5db);
+            color: #704739;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'ZCOOL KuaiLe', cursive;
+        }
+
+        .back-btn {
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, #fde6b0, #d6c5db);
+            color: #704739;
+            border: none;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'ZCOOL KuaiLe', cursive;
+        }
+
+        .back-btn:hover, .add-folder-btn:hover, .add-video-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(112, 71, 57, 0.2);
+        }
+
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .folder-item {
+            background: linear-gradient(135deg, rgba(253, 230, 176, 0.3), rgba(214, 197, 219, 0.3));
+            border-radius: 15px;
+            padding: 2rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .folder-item:hover {
+            transform: translateY(-5px);
+            border-color: #704739;
+            box-shadow: 0 10px 25px rgba(112, 71, 57, 0.2);
+        }
+
+        .folder-icon {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .folder-name {
+            font-size: 1.1rem;
+            color: #704739;
+            font-weight: 500;
+            cursor: text;
+            padding: 0.3rem;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        .folder-name:hover {
+            background: rgba(253, 230, 176, 0.5);
+        }
+
+        .folder-name[contenteditable="true"] {
+            background: rgba(253, 230, 176, 0.5);
+            outline: 2px solid #704739;
+        }
+
+        .folder-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .folder-item:hover .folder-actions {
+            opacity: 1;
+        }
+
+        .folder-delete-btn {
+            background: rgba(112, 71, 57, 0.2);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #704739;
+            transition: all 0.3s;
+        }
+
+        .folder-delete-btn:hover {
+            background: #704739;
+            color: #fde6b0;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .video-item {
+            background: rgba(253, 230, 176, 0.2);
+            border-radius: 15px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .video-item:hover {
+            box-shadow: 0 5px 15px rgba(112, 71, 57, 0.2);
+        }
+
+        .video-item video {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-name {
+            text-align: center;
+            color: #704739;
+            font-weight: 500;
+        }
+
+        .video-delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(112, 71, 57, 0.8);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #fde6b0;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+        }
+
+        .video-item:hover .video-delete-btn {
+            opacity: 1;
+        }
+
+        .video-delete-btn:hover {
+            background: #704739;
+            transform: scale(1.1);
+        }
+
+        .video-item {
+            position: relative;
+        }
+
+        .media-item {
+            background: rgba(253, 230, 176, 0.2);
+            border-radius: 15px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .media-item:hover {
+            box-shadow: 0 5px 15px rgba(112, 71, 57, 0.2);
+        }
+
+        .media-item video,
+        .media-item img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .media-item img {
+            height: 250px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .media-name {
+            text-align: center;
+            color: #704739;
+            font-weight: 500;
+        }
+
+        .media-delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(112, 71, 57, 0.8);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #fde6b0;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .media-item:hover .media-delete-btn {
+            opacity: 1;
+        }
+
+        .media-delete-btn:hover {
+            background: #704739;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#home" class="logo">我的作品集</a>
+            <ul class="nav-links">
+                <li><a href="#home">入口</a></li>
+                <li><a href="#about">关于苏菲</a></li>
+                <li><a href="#portfolio">小窝</a></li>
+                <li><a href="#contact">信箱</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <h1>欢迎来到苏菲的小屋</h1>
+            <p style="font-size: 1.3rem; color: #704739; font-weight: 500;">艺术与科技专业</p>
+            <p style="font-size: 1.3rem; color: #704739; font-weight: 500;">学号：2024014740</p>
+            <a href="#about" class="btn">小屋介绍</a>
+        </div>
+    </section>
+
+    <section id="about" style="background: transparent;">
+        <div class="container">
+            <h2 class="section-title">关于苏菲</h2>
+            <div style="max-width: 900px; margin: 0 auto; background: white; padding: 3rem; border-radius: 30px; border: none; box-shadow: 0 10px 30px rgba(112, 71, 57, 0.1);">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="width: 150px; height: 150px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #d6c5db, #fde6b0); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 4rem; border: 5px solid #704739; box-shadow: 0 5px 20px rgba(112, 71, 57, 0.2); overflow: hidden;">
+                        <img src="profile.jpg" alt="杨淑惠" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h3 style="color: #704739; font-size: 1.8rem; margin-bottom: 0.5rem;">杨淑惠</h3>
+                    <p style="color: #704739; font-size: 1.1rem; opacity: 0.8;">艺术与科技专业 | 2024级</p>
+                    <p style="color: #704739; font-weight: 500;">学号：2024014740</p>
+                </div>
+                
+                <div style="line-height: 2; color: #704739;">
+                    <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">
+                        <strong>个人简介</strong><br>
+                        你好！我是一名热爱艺术与科技融合的大二学生。在这个数字时代，我相信艺术不仅仅是视觉的享受，更是情感的表达和思想的传递。通过学习和探索，我希望能够将传统艺术美学与现代科技手段完美结合，创造出既有温度又有深度的作品。
+                    </p>
+                    
+                    <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">
+                        <strong>设计理念</strong><br>
+                        我的设计哲学是"科技赋能艺术，艺术温暖人心"。我追求在作品中平衡美感与功能性，让每一次创作都能触动观众的心灵。我希望我的设计像家一样温馨温暖，无论是数字插画、交互装置还是品牌设计，我都力求做到细节精致、创意独特、情感真挚。
+                    </p>
+                    
+                    <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">
+                        <strong>学习方向</strong><br>
+                        • 数字媒体艺术与交互设计<br>
+                        • 品牌视觉识别系统设计<br>
+                        • 动态图形设计与视频制作<br>
+                        • 3D建模与虚拟现实艺术<br>
+                        • 创意编程与硬件交互<br>
+                        • UI/UX用户体验设计
+                    </p>
+                    
+                    <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">
+                        <strong>兴趣爱好</strong><br>
+                        <strong>艺术创作：</strong>热爱画画，喜欢用画笔记录生活中的美好瞬间。擅长水彩、素描和数字绘画，经常通过绘画表达内心的情感和想法。<br><br>
+                        <strong>传统工艺：</strong>对剪纸艺术有着浓厚的兴趣，喜欢将中国传统民间艺术与现代设计相结合，探索传统文化的当代表达方式。剪纸让我学会了耐心和细致，也培养了我对空间构图的敏感度。<br><br>
+                        <strong>旅行探索：</strong>热爱旅行，喜欢用脚步丈量世界，用镜头记录风景。每一次旅行都是一次灵感的收集之旅，从不同地方的建筑、文化、人文中汲取创作养分。去过很多地方，每一次出发都让我对美有了新的理解。<br><br>
+                        <strong>摄影记录：</strong>喜欢用相机捕捉生活中的精彩瞬间，无论是自然风光还是城市街景，都能成为我创作的素材库。摄影让我学会了观察和发现美。
+                    </p>
+                    
+                    <p style="font-size: 1.05rem; background: linear-gradient(135deg, #fde6b0, #d6c5db); padding: 1.5rem; border-radius: 15px; border-left: 5px solid #704739;">
+                        <strong>未来愿景</strong><br>
+                        我希望能够成为一名跨领域的创意设计师，在艺术与科技的交汇处不断探索创新。期待能够通过自己的作品，为这个世界增添一抹亮色，让更多人感受到设计与艺术的魅力！
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">我的作品</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" onclick="openPortfolioModal('digital_illustration')" style="cursor: pointer;">
+                    <div class="portfolio-image" style="background: linear-gradient(135deg, #fde6b0, #d6c5db); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🎨</div>
+                    <div class="portfolio-info">
+                        <h3>数字插画系列</h3>
+                        <p>运用Procreate和Photoshop创作的梦幻风格插画，融合传统绘画技法与数字艺术表现</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openPortfolioModal('interactive_installation')" style="cursor: pointer;">
+                    <div class="portfolio-image" style="background: linear-gradient(135deg, #fde6b0, #d6c5db); display: flex; align-items: center; justify-content: center; font-size: 3rem;">⚡</div>
+                    <div class="portfolio-info">
+                        <h3>交互装置设计</h3>
+                        <p>结合Arduino传感器与Processing编程的互动艺术装置，让观众成为作品的一部分</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openPortfolioModal('brand_design')" style="cursor: pointer;">
+                    <div class="portfolio-image" style="background: linear-gradient(135deg, #fde6b0, #d6c5db); display: flex; align-items: center; justify-content: center; font-size: 3rem;">✨</div>
+                    <div class="portfolio-info">
+                        <h3>品牌视觉设计</h3>
+                        <p>为校园活动设计的完整VI系统，包含Logo、海报、周边产品等全套视觉方案</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openPortfolioModal('motion_graphics')" style="cursor: pointer;">
+                    <div class="portfolio-image" style="background: linear-gradient(135deg, #fde6b0, #d6c5db); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🎬</div>
+                    <div class="portfolio-info">
+                        <h3>动态图形设计</h3>
+                        <p>使用After Effects制作的MG动画，将抽象概念转化为生动的视觉语言</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openPortfolioModal('touch_designer')" style="cursor: pointer;">
+                    <div class="portfolio-image" style="background: linear-gradient(135deg, #fde6b0, #d6c5db); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🎨</div>
+                    <div class="portfolio-info">
+                        <h3>Touch Designer</h3>
+                        <p>运用Touch Designer打造的实时交互视觉艺术，探索数字媒体的无限创意可能</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openPortfolioModal('photography')" style="cursor: pointer;">
+                    <div class="portfolio-image" style="background: linear-gradient(135deg, #fde6b0, #d6c5db); display: flex; align-items: center; justify-content: center; font-size: 3rem;">📷</div>
+                    <div class="portfolio-info">
+                        <h3>摄影作品</h3>
+                        <p>用镜头记录生活中的美好瞬间，捕捉光影与情感的交织，展现独特的视觉视角</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 摄影作品模态框 -->
+    <div id="photoModal" class="modal">
+        <span class="close" onclick="closePhotoModal()">&times;</span>
+        <div class="modal-content">
+            <h2 class="section-title" style="margin-top: 0;">摄影作品</h2>
+            <div class="photo-grid">
+                <img src="photo1.jpg" alt="摄影作品1" class="photo-item" onclick="viewSinglePhoto('photo1.jpg')">
+                <img src="photo2.jpg" alt="摄影作品2" class="photo-item" onclick="viewSinglePhoto('photo2.jpg')">
+                <img src="photo3.jpg" alt="摄影作品3" class="photo-item" onclick="viewSinglePhoto('photo3.jpg')">
+                <img src="photo4.jpg" alt="摄影作品4" class="photo-item" onclick="viewSinglePhoto('photo4.jpg')">
+                <img src="photo5.jpg" alt="摄影作品5" class="photo-item" onclick="viewSinglePhoto('photo5.jpg')">
+                <img src="photo6.jpg" alt="摄影作品6" class="photo-item" onclick="viewSinglePhoto('photo6.jpg')">
+            </div>
+        </div>
+    </div>
+
+    <!-- 单张照片查看模态框 -->
+    <div id="singlePhotoModal" class="modal" style="z-index: 3000;">
+        <span class="close" onclick="closeSinglePhotoModal()">&times;</span>
+        <div class="single-photo-content">
+            <img id="singlePhoto" src="" alt="摄影作品" class="single-photo">
+        </div>
+    </div>
+
+    <!-- 通用作品文件夹管理模态框 -->
+    <div id="portfolioModal" class="modal">
+        <span class="close" onclick="closePortfolioModal()">&times;</span>
+        <div class="modal-content">
+            <h2 class="section-title" style="margin-top: 0;" id="portfolioTitle">作品名称</h2>
+            <button class="add-folder-btn" onclick="addFolder()">+ 添加文件夹</button>
+            <div id="folderList" class="folder-grid">
+                <!-- 文件夹将在这里动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 媒体查看模态框（支持视频和图片） -->
+    <div id="mediaModal" class="modal">
+        <span class="close" onclick="closeMediaModal()">&times;</span>
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <button class="back-btn" onclick="backToFolders()">← 返回</button>
+                <h2 class="section-title" style="margin: 0;" id="mediaFolderTitle">文件夹名称</h2>
+                <div style="width: 100px;"></div>
+            </div>
+            <div id="mediaGrid" class="media-grid">
+                <!-- 媒体文件将在这里动态生成 -->
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                <button class="add-video-btn" onclick="addMedia('video')">+ 添加视频</button>
+                <button class="add-video-btn" onclick="addMedia('image')">+ 添加图片</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">专业技能</h2>
+            <div class="skills-container">
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-icon">01</div>
+                        <h3>Adobe Photoshop</h3>
+                        <p>图像处理与合成</p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-icon">02</div>
+                        <h3>Adobe Illustrator</h3>
+                        <p>矢量图形设计</p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-icon">03</div>
+                        <h3>Adobe InDesign</h3>
+                        <p>排版与版式设计</p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-icon">04</div>
+                        <h3>After Effects</h3>
+                        <p>动态图形与特效</p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-icon">05</div>
+                        <h3>Procreate</h3>
+                        <p>iPad数字绘画</p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-icon">06</div>
+                        <h3>Figma</h3>
+                        <p>UI/UX界面设计</p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-icon">07</div>
+                        <h3>Cinema 4D</h3>
+                        <p>3D建模与渲染</p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-icon">08</div>
+                        <h3>Processing</h3>
+                        <p>创意编程</p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-icon">09</div>
+                        <h3>Lightroom</h3>
+                        <p>摄影后期处理</p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-icon">10</div>
+                        <h3>手绘与素描</h3>
+                        <p>传统艺术基础</p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-icon">11</div>
+                        <h3>Arduino</h3>
+                        <p>硬件交互开发</p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-icon">12</div>
+                        <h3>创意思维</h3>
+                        <p>概念开发与策划</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">联系我</h2>
+            <div class="contact-container">
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem; color: #704739;">如果你有合作意向或想交流设计，欢迎联系我！</p>
+                <p style="color: #704739; opacity: 0.8; margin-bottom: 2rem;">让我们一起创造美好的事物～</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>邮箱：</strong>yangshuhui0213@qq.com
+                    </div>
+                    <div class="contact-item">
+                        <strong>微信：</strong>Ya_angshuH213
+                    </div>
+                    <div class="contact-item">
+                        <strong>学校：</strong>浙江万里学院 本科
+                    </div>
+                    <div class="contact-item">
+                        <strong>所在地：</strong>浙江温州
+                    </div>
+                    <div class="contact-item" style="margin-top: 1.5rem;">
+                        <strong>学号：</strong>2024014740
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link">小红书</a>
+                    <a href="https://v.douyin.com/ttn8JGfLhN4/" class="social-link" target="_blank">抖音</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 杨淑惠的作品集网站 | 艺术与科技专业 | 学号：2024014740</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">yangshuhui0213@qq.com</p>
+    </footer>
+
+    <script>
+        // 显示指定section，隐藏其他
+        function showSection(sectionId) {
+            // 隐藏所有section
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // 显示目标section
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // 导航链接点击事件
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                showSection(targetId);
+            });
+        });
+
+        // 页面加载时显示首页
+        window.addEventListener('load', function() {
+            showSection('home');
+        });
+
+        // 打开摄影作品模态框
+        function openPhotoModal() {
+            document.getElementById('photoModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭摄影作品模态框
+        function closePhotoModal() {
+            document.getElementById('photoModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 点击模态框背景关闭
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('photoModal');
+            if (event.target === modal) {
+                closePhotoModal();
+            }
+        });
+
+        // 查看单张照片
+        function viewSinglePhoto(photoSrc) {
+            const singleModal = document.getElementById('singlePhotoModal');
+            const singlePhoto = document.getElementById('singlePhoto');
+            singlePhoto.src = photoSrc;
+            singleModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭单张照片模态框
+        function closeSinglePhotoModal() {
+            document.getElementById('singlePhotoModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 点击单张照片模态框背景关闭
+        window.addEventListener('click', function(event) {
+            const singleModal = document.getElementById('singlePhotoModal');
+            if (event.target === singleModal) {
+                closeSinglePhotoModal();
+            }
+        });
+
+        // ========== 通用作品文件夹管理 ==========
+        
+        // 存储所有作品的文件夹和媒体数据
+        // 强制清除旧缓存，重新初始化
+        localStorage.removeItem('portfolioData');
+        let portfolioData = {};
+        let currentPortfolioType = null;  // 当前打开的作品类型
+        let currentFolderIndex = null;
+
+        // 作品类型名称映射
+        const portfolioNames = {
+            'digital_illustration': '数字插画系列',
+            'interactive_installation': '交互装置设计',
+            'brand_design': '品牌视觉设计',
+            'motion_graphics': '动态图形设计',
+            'touch_designer': 'Touch Designer',
+            'photography': '摄影作品'
+        };
+
+        // 初始化默认数据
+        function initDefaultPortfolioData() {
+            // Touch Designer 默认文件夹
+            if (!portfolioData['touch_designer']) {
+                portfolioData['touch_designer'] = [
+                    {
+                        name: '浙江花',
+                        media: [
+                            { type: 'video', name: 'flower', url: 'flower.mov' },
+                            { type: 'video', name: 'flower2', url: 'flower2.mov' },
+                            { type: 'video', name: 'flower3', url: 'flower3.mov' }
+                        ]
+                    }
+                ];
+            }
+            
+            // 摄影作品默认文件夹和生活气息照片
+            // 强制更新生活气息文件夹的照片
+            portfolioData['photography'] = [
+                {
+                    name: '生活气息',
+                    media: [
+                        { type: 'image', name: '裁缝店', url: 'photo1.jpg' },
+                        { type: 'image', name: '小吃店', url: 'photo2.jpg' },
+                        { type: 'image', name: '笑容', url: 'photo3.jpg' },
+                        { type: 'image', name: '杂货铺', url: 'photo4.jpg' },
+                        { type: 'image', name: '小男孩', url: 'photo5.jpg' },
+                        { type: 'image', name: '修鞋匠', url: 'photo6.jpg' }
+                    ]
+                }
+            ];
+            
+            savePortfolioData();
+        }
+
+        // 保存数据到localStorage
+        function savePortfolioData() {
+            localStorage.setItem('portfolioData', JSON.stringify(portfolioData));
+        }
+
+        // 打开作品模态框
+        function openPortfolioModal(portfolioType) {
+            currentPortfolioType = portfolioType;
+            initDefaultPortfolioData();
+            
+            // 设置标题
+            document.getElementById('portfolioTitle').textContent = portfolioNames[portfolioType] || '作品';
+            
+            renderFolders();
+            document.getElementById('portfolioModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭作品模态框
+        function closePortfolioModal() {
+            document.getElementById('portfolioModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            currentPortfolioType = null;
+        }
+
+        // 渲染文件夹列表
+        function renderFolders() {
+            const folderList = document.getElementById('folderList');
+            folderList.innerHTML = '';
+
+            const folders = portfolioData[currentPortfolioType] || [];
+            if (folders.length === 0) {
+                folderList.innerHTML = '<p style="text-align: center; color: #704739; grid-column: 1/-1; padding: 3rem;">暂无文件夹，点击“添加文件夹”按钮创建</p>';
+                return;
+            }
+
+            folders.forEach((folder, index) => {
+                const folderItem = document.createElement('div');
+                folderItem.className = 'folder-item';
+                folderItem.innerHTML = `
+                    <div class="folder-actions">
+                        <button class="folder-delete-btn" onclick="deleteFolder(event, ${index})">×</button>
+                    </div>
+                    <div class="folder-icon">📁</div>
+                    <div class="folder-name" ondblclick="enableRename(event, ${index})" onclick="openFolder(${index})">${folder.name}</div>
+                `;
+                folderList.appendChild(folderItem);
+            });
+        }
+
+        // 添加文件夹
+        function addFolder() {
+            const name = prompt('请输入文件夹名称：');
+            if (name && name.trim()) {
+                if (!portfolioData[currentPortfolioType]) {
+                    portfolioData[currentPortfolioType] = [];
+                }
+                portfolioData[currentPortfolioType].push({
+                    name: name.trim(),
+                    media: []
+                });
+                savePortfolioData();
+                renderFolders();
+            }
+        }
+
+        // 删除文件夹
+        function deleteFolder(event, index) {
+            event.stopPropagation();
+            if (confirm('确定要删除这个文件夹吗？')) {
+                portfolioData[currentPortfolioType].splice(index, 1);
+                savePortfolioData();
+                renderFolders();
+            }
+        }
+
+        // 启用重命名
+        function enableRename(event, index) {
+            event.stopPropagation();
+            const folderName = event.target;
+            folderName.contentEditable = true;
+            folderName.focus();
+            
+            // 选中所有文本
+            const range = document.createRange();
+            range.selectNodeContents(folderName);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+
+            // 失去焦点时保存
+            folderName.onblur = function() {
+                const newName = this.textContent.trim();
+                if (newName) {
+                    portfolioData[currentPortfolioType][index].name = newName;
+                    savePortfolioData();
+                } else {
+                    this.textContent = portfolioData[currentPortfolioType][index].name;
+                }
+                this.contentEditable = false;
+            };
+
+            // 按回车保存
+            folderName.onkeydown = function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    this.blur();
+                }
+            };
+        }
+
+        // 打开文件夹查看媒体
+        function openFolder(index) {
+            currentFolderIndex = index;
+            const folder = portfolioData[currentPortfolioType][index];
+            document.getElementById('mediaFolderTitle').textContent = folder.name;
+            renderMedia();
+            
+            // 关闭文件夹列表，打开媒体模态框
+            document.getElementById('portfolioModal').style.display = 'none';
+            document.getElementById('mediaModal').style.display = 'block';
+        }
+
+        // 渲染媒体列表（视频和图片）
+        function renderMedia() {
+            const mediaGrid = document.getElementById('mediaGrid');
+            mediaGrid.innerHTML = '';
+
+            const folder = portfolioData[currentPortfolioType][currentFolderIndex];
+            if (folder.media.length === 0) {
+                mediaGrid.innerHTML = '<p style="text-align: center; color: #704739; grid-column: 1/-1; padding: 3rem;">暂无媒体文件，点击“添加视频”或“添加图片”按钮上传</p>';
+            } else {
+                folder.media.forEach((media, index) => {
+                    const mediaItem = document.createElement('div');
+                    mediaItem.className = 'media-item';
+                    
+                    if (media.type === 'video') {
+                        mediaItem.innerHTML = `
+                            <button class="media-delete-btn" onclick="deleteMedia(event, ${index})">×</button>
+                            <video controls>
+                                <source src="${media.url}" type="video/mp4">
+                                您的浏览器不支持视频播放。
+                            </video>
+                            <div class="media-name">${media.name}</div>
+                        `;
+                    } else if (media.type === 'image') {
+                        mediaItem.innerHTML = `
+                            <button class="media-delete-btn" onclick="deleteMedia(event, ${index})">×</button>
+                            <img src="${media.url}" alt="${media.name}" onclick="viewSingleImage('${media.url}')">
+                            <div class="media-name">${media.name}</div>
+                        `;
+                    }
+                    
+                    mediaGrid.appendChild(mediaItem);
+                });
+            }
+        }
+
+        // 关闭媒体模态框
+        function closeMediaModal() {
+            document.getElementById('mediaModal').style.display = 'none';
+            // 同时关闭全屏查看的照片
+            document.getElementById('singlePhotoModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 返回到文件夹列表
+        function backToFolders() {
+            document.getElementById('mediaModal').style.display = 'none';
+            document.getElementById('portfolioModal').style.display = 'block';
+            currentFolderIndex = null;
+        }
+
+        // 添加媒体（视频或图片）
+        function addMedia(type) {
+            const urlPrompt = type === 'video' ? '请输入视频URL（视频文件的链接）：' : '请输入图片URL（图片文件的链接）：';
+            const url = prompt(urlPrompt);
+            if (url && url.trim()) {
+                const namePrompt = type === 'video' ? '请输入视频名称：' : '请输入图片名称：';
+                const defaultName = type === 'video' ? '视频' : '图片';
+                const name = prompt(namePrompt, defaultName + ' ' + (portfolioData[currentPortfolioType][currentFolderIndex].media.length + 1));
+                if (name && name.trim()) {
+                    portfolioData[currentPortfolioType][currentFolderIndex].media.push({
+                        type: type,
+                        name: name.trim(),
+                        url: url.trim()
+                    });
+                    savePortfolioData();
+                    renderMedia();
+                }
+            }
+        }
+
+        // 删除媒体
+        function deleteMedia(event, index) {
+            event.stopPropagation();
+            if (confirm('确定要删除这个文件吗？')) {
+                portfolioData[currentPortfolioType][currentFolderIndex].media.splice(index, 1);
+                savePortfolioData();
+                renderMedia();
+            }
+        }
+
+        // 查看单张图片
+        function viewSingleImage(imageSrc) {
+            const singleModal = document.getElementById('singlePhotoModal');
+            const singlePhoto = document.getElementById('singlePhoto');
+            singlePhoto.src = imageSrc;
+            singleModal.style.display = 'block';
+        }
+
+        // 点击模态框背景关闭
+        window.addEventListener('click', function(event) {
+            const portfolioModalElement = document.getElementById('portfolioModal');
+            if (event.target === portfolioModalElement) {
+                closePortfolioModal();
+            }
+            const mediaModalElement = document.getElementById('mediaModal');
+            if (event.target === mediaModalElement) {
+                closeMediaModal();
+            }
+        });
+    </script>
+</body>
+</html>
